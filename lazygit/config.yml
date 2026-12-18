@@ -1,0 +1,8 @@
+# Linked by install.sh to ~/.config/lazygit/config.yml (Linux) and
+# ~/Library/Application Support/lazygit/config.yml (macOS).
+git:
+  # Press | in lazygit to switch between these.
+  diffRenderers:
+    - command: delta --{{colorScheme}} --paging=never
+    - type: extDiff
+      command: difft --color=always --background={{colorScheme}} --context={{diffContext}}

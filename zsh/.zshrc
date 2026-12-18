@@ -21,6 +21,11 @@ fi
 # zstyle ':z4h:' start-tmux command tmux -u new -A -D -t z4h
 # zstyle ':z4h:' start-tmux command tmux -u new-session -s "z4h-$$"
 
+# Inside zellij, don't start z4h's integrated tmux: zellij handles panes and
+# scrollback itself, and a nested tmux would hide output from zellij's search.
+if [[ -n $ZELLIJ ]]; then
+  zstyle ':z4h:' start-tmux no
+fi
 
 zstyle ':z4h:' propagate-cwd yes
 
@@ -140,3 +145,6 @@ unset _brew
 # Put ~/.local/bin first (after brew so it takes precedence); -U keeps PATH unique.
 typeset -U path
 path=(~/.local/bin $path)
+
+# zoxide: `z <dir>` jumps to frequently used directories, `zi` picks with fzf.
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
