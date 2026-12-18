@@ -148,3 +148,11 @@ path=(~/.local/bin $path)
 
 # zoxide: `z <dir>` jumps to frequently used directories, `zi` picks with fzf.
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+
+# eza replaces ls when installed (needs PATH from brew, so it lives down here).
+if (( $+commands[eza] )); then
+  alias ls='eza -a --group-directories-first --icons=auto'
+  alias ll='ls -l --git --time-style=relative'      # long list with git status
+  alias lt='ls --tree --git-ignore -I .git'         # tree, skipping gitignored files
+  alias lt2='lt --level=2'                          # tree, two levels deep
+fi
