@@ -24,6 +24,7 @@ link zsh/.p10k.zsh    "$HOME/.p10k.zsh"
 link tmux/.tmux.conf  "$HOME/.tmux.conf"
 link git/.gitconfig   "$HOME/.gitconfig"
 link git/config/ignore "$HOME/.config/git/ignore"
+link nvim/.config/nvim "$HOME/.config/nvim"
 
 if [[ ! -d $HOME/.tmux/plugins/tpm ]]; then
   git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
