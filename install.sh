@@ -89,6 +89,7 @@ link tmux/.tmux.conf  "$HOME/.tmux.conf"
 link git/.gitconfig   "$HOME/.gitconfig"
 link git/config/ignore "$HOME/.config/git/ignore"
 link nvim/.config/nvim "$HOME/.config/nvim"
+link ghostty/config.ghostty "$HOME/.config/ghostty/config.ghostty"
 
 if [[ $(uname) == Darwin ]]; then
   link lazygit/config.yml "$HOME/Library/Application Support/lazygit/config.yml"

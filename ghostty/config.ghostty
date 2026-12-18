@@ -1,0 +1,21 @@
+# Ghostty config. Linked by install.sh to ~/.config/ghostty/config.ghostty.
+# Reload in Ghostty with cmd+shift+, (macOS) or ctrl+shift+, (Linux).
+# Options: `ghostty +show-config --default --docs`; themes: `ghostty +list-themes`.
+
+# Font (installed by the Brewfile; Ghostty also bundles Nerd Font icons)
+font-family = Iosevka Nerd Font Mono
+font-size = 15
+
+# Follows the macOS light/dark setting
+theme = dark:Catppuccin Mocha,light:Catppuccin Latte
+
+window-padding-x = 8
+window-padding-y = 6
+window-padding-balance = true
+window-save-state = always
+
+# Left Option sends Alt (needed for zellij's Alt shortcuts and z4h's Alt bindings);
+# right Option still types special characters like é and ©.
+macos-option-as-alt = left
+
+mouse-hide-while-typing = true
