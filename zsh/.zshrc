@@ -77,6 +77,9 @@ export GPG_TTY=$TTY
 # Source additional local files if they exist.
 z4h source ~/.env.zsh
 
+# Catppuccin Mocha colors, kept next to this file in the dotfiles repo.
+z4h source ${${(%):-%x}:A:h}/catppuccin-mocha.zsh
+
 # Define key bindings.
 z4h bindkey z4h-backward-kill-word  Ctrl+Backspace     Ctrl+H
 z4h bindkey z4h-backward-kill-zword Ctrl+Alt+Backspace

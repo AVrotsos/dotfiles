@@ -1,0 +1,4 @@
+// Zellij config. Linked by install.sh to ~/.config/zellij/config.kdl.
+// Anything not set here keeps Zellij's default (see `zellij setup --dump-config`).
+
+theme "catppuccin-mocha"

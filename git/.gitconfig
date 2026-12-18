@@ -48,4 +48,5 @@
 [delta]
 	navigate = true
 	line-numbers = true
+	syntax-theme = Catppuccin Mocha
 	hyperlinks = true

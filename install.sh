@@ -90,6 +90,9 @@ link git/.gitconfig   "$HOME/.gitconfig"
 link git/config/ignore "$HOME/.config/git/ignore"
 link nvim/.config/nvim "$HOME/.config/nvim"
 link ghostty/config.ghostty "$HOME/.config/ghostty/config.ghostty"
+link zellij/config.kdl "$HOME/.config/zellij/config.kdl"
+link eza/theme.yml     "$HOME/.config/eza/theme.yml"
+link btop/themes/catppuccin_mocha.theme "$HOME/.config/btop/themes/catppuccin_mocha.theme"
 
 if [[ $(uname) == Darwin ]]; then
   link lazygit/config.yml "$HOME/Library/Application Support/lazygit/config.yml"
@@ -100,4 +103,18 @@ fi
 if [[ ! -d $HOME/.tmux/plugins/tpm ]]; then
   git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
   echo "tpm installed: start tmux and press prefix (C-a) + I to install plugins"
+fi
+
+# Catppuccin theme for tmux, pinned to a release (loaded by .tmux.conf).
+CTP_TMUX="$HOME/.config/tmux/plugins/catppuccin/tmux"
+if [[ ! -d $CTP_TMUX ]]; then
+  git -c advice.detachedHead=false clone -q -b v2.3.2 https://github.com/catppuccin/tmux.git "$CTP_TMUX"
+fi
+
+# btop rewrites btop.conf itself, so set the theme line instead of linking the file.
+BTOP_CONF="$HOME/.config/btop/btop.conf"
+if [[ -f $BTOP_CONF ]] && grep -q '^color_theme' "$BTOP_CONF"; then
+  sed -i.bak 's|^color_theme = .*|color_theme = "catppuccin_mocha"|' "$BTOP_CONF" && rm -f "$BTOP_CONF.bak"
+else
+  echo 'color_theme = "catppuccin_mocha"' >> "$BTOP_CONF"
 fi

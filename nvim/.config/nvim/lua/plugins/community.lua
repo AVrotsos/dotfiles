@@ -1,5 +1,16 @@
 -- Example community plugin setup using LazyVim style
 return {
+  -- Colorscheme: Catppuccin Mocha. Loaded first so other plugins pick up its colors.
+  {
+    "catppuccin/nvim",
+    name = "catppuccin",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require("catppuccin").setup({ flavour = "mocha" })
+      vim.cmd.colorscheme("catppuccin")
+    end,
+  },
   -- LSP and completion
   { "neovim/nvim-lspconfig" },
   { "hrsh7th/nvim-cmp" },
